@@ -28,7 +28,7 @@
 3. **讓你的 AI 讀到規則**：
    - Codex、Cursor、Antigravity 等會讀 `AGENTS.md` 的工具：直接在這個資料夾裡開啟即可
    - Claude Code：會讀 `CLAUDE.md`，它會指向 `AGENTS.md`
-   - Claude 的專案（Project）：把 `AGENTS.md` 的內容，或「請先讀 repo 的 AGENTS.md」貼進專案指示，並連接這個資料夾
+   - 有專案功能的聊天 AI（Claude 專案、ChatGPT Projects、Gemini 筆記本等）：把 `AGENTS.md` 的內容貼進專案指示，或寫「請先讀 repo 的 AGENTS.md」。前提是那個工具要能讀寫這個資料夾，才能執行審查和部署
 4. **部署 skill-intake**：把 `mine/skill-intake/` 部署到你常用的 AI 工具，之後所有外來 skill 都由它審查。
 5. **在 registry 記一筆 skill-intake**，commit：`init: set up repo structure`。
 
