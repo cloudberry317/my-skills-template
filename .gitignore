@@ -1,0 +1,6 @@
+# AI 工具的輸出資料夾（部署用 ZIP 等暫存檔）
+Claude outputs/
+
+# 部署用壓縮檔不進 repo
+*.zip
+*.skill
