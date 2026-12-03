@@ -90,6 +90,13 @@ description: 審查並收錄新的 agent skill：當使用者要安裝、加入�
 - 檔案留在隔離環境，請使用者先讓你存取 skill repo。
 - 同時提供要加到 registry 的那一列，讓使用者也能手動補上。
 
+## connector 附帶的 skill（簡化審查）
+使用者要檢查某個 connector（MCP 伺服器）附帶的 skill 時：
+1. 取得 skill 內容：優先從 connector 的公開 repo 或文件取得；已經連接的話，讀它提供的 skill 內容。只閱讀，不執行。
+2. 做步驟 4 的人工檢查和步驟 5 的比對；能取得完整檔案時，再加跑步驟 3 的掃描。
+3. 回報：connector 名稱、附帶哪些 skill、各自用途、風險點、與現有 skill 是否重疊、建議（連接／不連接）。
+4. 使用者決定後：不寫入任何 skill 檔案，只在 registry 的「Plugin 與 connector」表記一行（來源「connector：<名稱>」）並 commit。
+
 ## 常見陷阱
 - 同一個 AI 工具裡，同一個 skill 不要放在兩個位置，否則會重複觸發。
 - 修改別人的 skill 時，要在 registry 用途欄註明改自哪裡、改了什麼，並保留原本的 LICENSE。

@@ -12,7 +12,8 @@
 
 ## 範圍
 - 管：自己寫的 skill、外面找來的 skill、plugin（一包記一行）、AI 工具內建的 skill（記一行）
-- 不管：connector／MCP 連線（直接在各工具裡管）、單一專案用的 skill（跟著該專案的 repo 管）
+- 不管：connector／MCP 連線本身（直接在各工具裡管）、單一專案用的 skill（跟著該專案的 repo 管）
+- 例外：connector 附帶的 skill 要記錄，見「connector 附帶的 skill」
 
 ## 結構
 ```
@@ -39,7 +40,7 @@
 
 ## registry 欄位
 Skill／來源／狀態／部署到／加入日期／審查結果／標籤／用途
-- 來源：自己／內建／官方 plugin／GitHub 網址（含 commit）／其他
+- 來源：自己／內建／官方 plugin／GitHub 網址（含 commit）／connector：<名稱>／其他
 - 狀態：啟用／停用／已移除／拒絕
 - 部署到：「部署目標」表裡的目標名稱，多個用逗號分開；沒部署填「未部署」
 - 審查結果：日期 + 掃描工具與結果 + 備註，例如「2026-01-01 SkillSpector 通過，無 scripts」
@@ -55,6 +56,13 @@ Skill／來源／狀態／部署到／加入日期／審查結果／標籤／用
 5. 通過：寫進 `active/`、更新 registry、commit，再依「部署到」部署
    拒絕：不寫入 skill 檔案，只在 registry 記錄原因並 commit
 6. 掃描通過不等於安全，一定要搭配人工閱讀
+
+## connector 附帶的 skill
+connector（MCP 伺服器）可以透過 Skills over MCP 連同工具一起提供 skill。這些 skill 不會經過一般的審查流程，所以：
+- 連接新的 connector 前，先確認它有沒有附帶 skill
+- 來源不熟悉的 connector：先請 agent 用 skill-intake 的「connector 附帶的 skill」流程讀過內容
+- 有附帶 skill 的話，在 registry 的「Plugin 與 connector」表記一行：來源填「connector：<名稱>」，用途列出帶進了哪些 skill
+- 這些 skill 由 connector 提供者維護，跟內建 skill 一樣只記錄、不放進 repo；狀態跟著 connector 走（斷開 connector 就改「已移除」）
 
 ## 修改 skill
 - 自己的 skill：先改 `mine/` 裡的正本並 commit，再重新部署到「部署到」列出的每個目標
